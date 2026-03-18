@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Venom Trail — Neon Edition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="game-wrapper">
+
+  <!-- Title -->
+  <div class="title-bar">
+    <span class="title-snake-icon">🐍</span>
+    <h1>Venom Trail</h1>
+    <span class="title-snake-icon">🐍</span>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-block">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-value" id="score-display">0</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">LEVEL</div>
+      <div class="hud-value level-badge" id="level-display">1</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">BEST</div>
+      <div class="hud-value" id="best-display">0</div>
+    </div>
+    <div class="hud-block">
+      <div class="hud-label">LENGTH</div>
+      <div class="hud-value" id="length-display">1</div>
+    </div>
+  </div>
+
+  <!-- Canvas + overlays -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Start screen -->
+    <div class="overlay" id="overlay-start">
+      <div class="overlay-title green">READY?</div>
+      <div class="overlay-sub">
+        USE ARROW KEYS OR WASD<br/>
+        TO CONTROL THE SNAKE<br/><br/>
+        EAT FOOD TO GROW<br/>
+        AVOID WALLS &amp; YOURSELF
+      </div>
+      <button class="play-btn" onclick="startGame()">▶ START GAME</button>
+    </div>
+
+    <!-- Game over screen -->
+    <div class="overlay hidden" id="overlay-gameover">
+      <div class="overlay-title red">GAME OVER</div>
+      <div class="final-score" id="final-score-display">SCORE: 0</div>
+      <div class="overlay-sub" id="new-best-msg" style="display:none; color: var(--yellow);">
+        ★ NEW HIGH SCORE! ★
+      </div>
+      <button class="play-btn" onclick="startGame()">▶ PLAY AGAIN</button>
+    </div>
+
+    <!-- Paused screen -->
+    <div class="overlay hidden" id="overlay-pause">
+      <div class="overlay-title green">PAUSED</div>
+      <div class="overlay-sub">PRESS P OR SPACE TO RESUME</div>
+    </div>
+  </div>
+
+  <!-- Controls bar -->
+  <div class="controls-row">
+    <div class="ctrl-hint">
+      <span>↑↓←→</span> Move &nbsp;
+      <span>P</span> Pause &nbsp;
+      <span>R</span> Restart
+    </div>
+    <div class="speed-toggle">
+      <button class="speed-btn" id="btn-mute" onclick="toggleMute()">🔊</button>
+      <button class="speed-btn active" id="btn-slow"   onclick="setSpeed('slow')">SLOW</button>
+      <button class="speed-btn"        id="btn-normal" onclick="setSpeed('normal')">NORM</button>
+      <button class="speed-btn"        id="btn-fast"   onclick="setSpeed('fast')">FAST</button>
+    </div>
+  </div>
+
+  <!-- Mobile D-Pad -->
+  <div class="dpad">
+    <div class="dpad-row">
+      <button class="dpad-btn" onclick="mobileDir('UP')">▲</button>
+    </div>
+    <div class="dpad-row">
+      <button class="dpad-btn" onclick="mobileDir('LEFT')">◀</button>
+      <button class="dpad-btn" onclick="mobileDir('DOWN')">▼</button>
+      <button class="dpad-btn" onclick="mobileDir('RIGHT')">▶</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
